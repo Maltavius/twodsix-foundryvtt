@@ -43,7 +43,7 @@ What you get:
 
 ## 2. Installing and updating
 
-You need Foundry VTT **v14** and the Twodsix system **7.7.0 or later** (tested with 7.7.1).
+You need Foundry VTT **v14** and the Twodsix system **7.7.0 or later** (tested with 7.7.2).
 
 1. In Foundry, open **Add-on Modules**, choose **Install Module** and paste this into **Manifest URL**:
 
@@ -314,7 +314,9 @@ Under Module Settings, **Tidy finance texts** looks through all characters for f
 have been filled with extra groups of digits, for example `15,404 419 494`. It shows a list of what it would change, and
 rewrites only the text after you press the button. The amounts are never changed. If nothing is wrong, it says so.
 
-The module also keeps the texts clean from now on, so you only need this once for characters that were already damaged.
+On twodsix 7.7.0 and 7.7.1 the module also keeps the texts clean from now on, so you only need this once for
+characters that were already damaged. From twodsix 7.7.2 the system writes the texts correctly itself (and repairs a
+damaged text the next time its amount changes), so the module leaves them to the system.
 
 ### 6.8 Money from character generation
 
@@ -347,10 +349,10 @@ something is changed.
 **Permissions.** Players who own a character can use everything on its Finances tab. Others see the ledger but cannot
 change it. Account and category setup is for the GM.
 
-**Inventory tab.** It is built on a copy of the system's inventory template (twodsix 7.7.1). Using a fire mode button
+**Inventory tab.** It is built on a copy of the system's inventory template (twodsix 7.7.1, unchanged in 7.7.2). Using a fire mode button
 is one attack and stores nothing on the weapon.
 
-**Compatibility.** Foundry v14, Twodsix 7.7.0 or later (verified with 7.7.1). The sheet's own Debt number is kept equal to
+**Compatibility.** Foundry v14, Twodsix 7.7.0 or later (verified with 7.7.2). The sheet's own Debt number is kept equal to
 the sum of the loans, so the rest of the sheet keeps showing the right debt.
 
 **Uninstalling.** Disable the module to go back to the system's tab. The ledger data stays on the characters in case
@@ -372,12 +374,14 @@ It is still used. The settings window names the character. Move the balance or r
 The number format does not match how you type. Choose the format you use under **Number format**.
 
 **Cash (or another finance text) on the system's own sheet shows a long row of numbers, such as `15,404 419 494`.**
-Twodsix misreads numbers written with a space as thousands separator and adds a group at every change. The amounts are
-right. Run **Tidy finance texts** under Module Settings once; the module then keeps the texts clean.
+Twodsix 7.7.0 and 7.7.1 misread numbers written with a space as thousands separator and add a group at every change. The
+amounts are right. Run **Tidy finance texts** under Module Settings once. Better still, update twodsix to 7.7.2 or later,
+where this is fixed.
 
 **A number typed as `10 500` on the system's own Finances tab becomes 10.**
-Twodsix reads a space as the end of the number when it is written in a field of its own sheet (shown for a character that
-does not use the ledger sheet, or when the module is off). Write `10500` there. The ledger's own fields read spaces correctly.
+Only in twodsix 7.7.0 and 7.7.1: they read a space as the end of the number in a field of the system's own sheet (shown
+for a character that does not use the ledger sheet, or when the module is off). Write `10500` there, or update twodsix to
+7.7.2 or later. The ledger's own fields read spaces correctly in every version.
 
 **The date shown is the real date and not the in-game date.**
 No in-game date was recorded, for example because Simple Calendar was not active when the entry was made. A real-world

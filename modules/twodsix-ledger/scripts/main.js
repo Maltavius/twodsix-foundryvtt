@@ -6,7 +6,7 @@ import { MODULE_ID, hasPendingChargenImport, importChargenFinances, recordLedger
 import { CHARGEN_MODULE_ID as CHARGEN_FLAG_SCOPE, chooseImporterId } from "./chargenImport.js";
 import { createLedgerSheet, findSystemTravellerSheet } from "./sheet.js";
 import { applyConfig, registerSettings } from "./settings.js";
-import { getCleanFinanceTexts, getFinanceValueFixes, parseLocaleNumber } from "./financeText.js";
+import { getCleanFinanceTexts, getFinanceValueFixes, parseLocaleNumber, systemHandlesFinanceText } from "./financeText.js";
 
 /**
  * Register the ledger sheet as the default traveller sheet. Foundry fills in its sheet registry (which is where the
@@ -41,12 +41,13 @@ Hooks.on("preUpdateActor", (actor, data, options) => {
 });
 
 /**
- * The system rewrites a finance text whenever its number changes, and with a space as thousands separator (Swedish,
- * French, ...) it misreads its own text and adds a group of digits to the end every time. This writes a clean text
- * after the system has made its change. See formatFinanceText.
+ * The system rewrites a finance text whenever its number changes, and before twodsix 7.7.2 it misreads a space as
+ * thousands separator (Swedish, French, ...) and adds a group of digits to the end every time. On those versions this
+ * writes a clean text after the system has made its change (see formatFinanceText). From 7.7.2 the system gets it right
+ * and the text is left as the system writes it.
  */
 function keepFinanceTextClean(actor, data) {
-  if (actor.type !== "traveller") {
+  if (actor.type !== "traveller" || systemHandlesFinanceText(game.system.version)) {
     return;
   }
   const source = actor.system._source;

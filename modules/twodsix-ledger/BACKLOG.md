@@ -18,7 +18,7 @@ Things we have decided to wait with. Nothing here is forgotten, and nothing here
 
 - **Equipped items as cards (like the Finances cards).** Tried as a sketch and set aside: without icons for the weapon
   stats the cards end up as text. Colour coding per item type belongs with it.
-- **The Inventory template is a copy of the system's `actor-items.hbs` (twodsix 7.7.1).** When the system changes its
+- **The Inventory template is a copy of the system's `actor-items.hbs` (twodsix 7.7.1, unchanged in 7.7.2).** When the system changes its
   template, compare and move the change over to `templates/actor-items.hbs`. The changes are listed at the top of the
   file.
 - **A new name for the module.** It does more than the ledger now.

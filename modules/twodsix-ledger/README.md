@@ -63,4 +63,4 @@ This module was written with the help of Claude, an AI model from Anthropic, and
 
 ## Status
 
-Experimental. Needs Twodsix 7.7.0 or later, verified with 7.7.1.
+Experimental. Needs Twodsix 7.7.0 or later, verified with 7.7.2.

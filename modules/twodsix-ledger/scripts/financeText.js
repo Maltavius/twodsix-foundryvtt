@@ -223,3 +223,24 @@ export function getFinanceTextTidyUps(finances, financeValues, lang, parseNumber
   }
   return changes;
 }
+
+/** The first twodsix version that reads and writes finance texts correctly in every language (#2035). */
+export const SYSTEM_FIXED_FINANCE_TEXT = "7.7.2";
+
+/**
+ * Does this twodsix version handle finance texts itself? From 7.7.2 the system reads a space as thousands separator,
+ * keeps the minus sign and ignores text it cannot read, so the module leaves the text to the system.
+ * @param {string} version - the system's version, for example "7.7.1"
+ * @returns {boolean}
+ */
+export function systemHandlesFinanceText(version) {
+  const parts = text => String(text ?? "").split(".").map(part => Number.parseInt(part, 10) || 0);
+  const have = parts(version);
+  const need = parts(SYSTEM_FIXED_FINANCE_TEXT);
+  for (let i = 0; i < Math.max(have.length, need.length); i++) {
+    if ((have[i] ?? 0) !== (need[i] ?? 0)) {
+      return (have[i] ?? 0) > (need[i] ?? 0);
+    }
+  }
+  return true;
+}

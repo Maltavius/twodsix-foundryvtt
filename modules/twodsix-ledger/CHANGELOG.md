@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Verified with twodsix 7.7.2. From 7.7.2 the system reads and writes finance texts correctly in every language (a space
+  as thousands separator, the minus sign), so the module no longer rewrites them there: Swedish, French and other
+  languages see `27 150` again instead of `27150`. On twodsix 7.7.0 and 7.7.1 the module keeps the texts clean as before.
+
 ## 0.6.0
 
 - New: money from the Twodsix Chargen MgT2e module is imported into the ledger once per character (history entries,

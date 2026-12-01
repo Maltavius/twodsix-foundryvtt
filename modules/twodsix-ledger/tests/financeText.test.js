@@ -9,7 +9,8 @@ import {
   getUnitMultiplier,
   isDeltaFinanceText,
   parseFinanceText,
-  stripNumberSpaces
+  stripNumberSpaces,
+  systemHandlesFinanceText
 } from '../scripts/financeText.js';
 
 const NBSP = '\u00a0';
@@ -258,5 +259,17 @@ describe('finance text that the system can read back', () => {
       text = formatFinanceText(value, readUnits(text), 'sv');
     }
     expect(text).toBe('30470');
+  });
+});
+
+describe('systemHandlesFinanceText', () => {
+  test('twodsix 7.7.2 and later handle finance texts themselves', () => {
+    expect(systemHandlesFinanceText('7.7.0')).toBe(false);
+    expect(systemHandlesFinanceText('7.7.1')).toBe(false);
+    expect(systemHandlesFinanceText('7.7.2')).toBe(true);
+    expect(systemHandlesFinanceText('7.7.10')).toBe(true);
+    expect(systemHandlesFinanceText('7.8.0')).toBe(true);
+    expect(systemHandlesFinanceText('8.0')).toBe(true);
+    expect(systemHandlesFinanceText('7.6.4')).toBe(false);
   });
 });
